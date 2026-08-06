@@ -11,4 +11,4 @@ check:
     mkdir -p /tmp/cleanified-hpi-thesis-check
     typst compile tests/smoke.typ /tmp/cleanified-hpi-thesis-check/screen.pdf --root . --input variant=screen
     typst compile tests/smoke.typ /tmp/cleanified-hpi-thesis-check/minimal.pdf --root . --input variant=minimal
-    typst compile tests/smoke.typ /tmp/cleanified-hpi-thesis-check/print.pdf --root . --input variant=print
+    typst compile tests/smoke.typ /tmp/cleanified-hpi-thesis-check/print.pdf --root . --input variant=print --input lang=de

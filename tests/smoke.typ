@@ -10,6 +10,7 @@
   name: "Max Mustermann",
   date: "6 August 2026",
   type: "Master",
+  lang: sys.inputs.at("lang", default: "en"),
   study-program: "IT-Systems Engineering",
   chair: "Data-Intensive Internet Computing",
   professors: if full { ("Professor One", "Professor Two") } else {

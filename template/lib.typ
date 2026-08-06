@@ -49,7 +49,7 @@
   master-abbreviation: "M.Sc.",
 )
 
-#let default-labels-de = (
+#let default-labels-de = default-labels-en + (
   abstract: "Zusammenfassung (Englisch)",
   abstract-de: "Zusammenfassung",
   acknowledgements: "Danksagung",
@@ -67,25 +67,6 @@
     und keine anderen als die angegebenen Quellen und Hilfsmittel verwendet
     habe.
   ],
-  declaration-city: "Potsdam",
-  thesis-purpose: "zur Erlangung des akademischen Grades",
-  study-program-label: "im Studiengang",
-  submitted-on: "eingereicht am",
-  submitted-on-suffix: "am",
-  chair-label: "Fachgebiet",
-  chair-suffix: "der",
-  faculty: "Digital-Engineering-Fakultät",
-  university: "der Universität Potsdam",
-  examiner: "Gutachter",
-  examiners: "Gutachter",
-  advisor: "Betreuer",
-  advisors: "Betreuer",
-  bachelor-thesis-kind: "Universitätsbachelorarbeit",
-  bachelor-degree: "Bachelor of Science",
-  bachelor-abbreviation: "B.Sc.",
-  master-thesis-kind: "Universitätsmasterarbeit",
-  master-degree: "Master of Science",
-  master-abbreviation: "M.Sc.",
 )
 
 // Default typography settings (font, sizes, spacing).
@@ -180,13 +161,6 @@
   show figure.where(kind: table): set figure.caption(position: top)
   show math.equation: set text(weight: 400)
 
-  // Creates a page break to the given parity where empty pages can be detected.
-  let detectable-pagebreak(to: "odd") = {
-    [#metadata(none) <empty-page-start>]
-    pagebreak(to: to)
-    [#metadata(none) <empty-page-end>]
-  }
-
   // Workaround for https://github.com/typst/typst/issues/2722
   let is-page-empty() = {
     let page-num = here().page()
@@ -197,8 +171,11 @@
       ))
   }
 
+  // Mark inserted print pages so their headers and footers can be suppressed.
   let section-pagebreak() = if lay.for-print {
-    detectable-pagebreak(to: "odd")
+    [#metadata(none) <empty-page-start>]
+    pagebreak(to: "odd")
+    [#metadata(none) <empty-page-end>]
   } else {
     pagebreak()
   }
@@ -229,22 +206,19 @@
   )
 
   // Helper to render a heading with its numbering.
-  let styled-heading(
-    it,
-    size,
-    fill,
-    spacing-before,
-    spacing-after,
-    underline: false,
-  ) = {
+  let styled-heading(it, size, spacing-before, spacing-after) = {
     let number = if it.numbering != none {
       counter(heading).display(it.numbering)
       h(7pt, weak: true)
     }
 
     v(spacing-before)
-    text(size: size, fill: fill, weight: "bold", block([#number #it.body]))
-    if underline { line(length: 100%, stroke: 2pt + fill) }
+    text(
+      size: size,
+      fill: app.accent-color,
+      weight: "bold",
+      block([#number #it.body]),
+    )
     v(spacing-after)
   }
 
@@ -252,28 +226,25 @@
   show heading.where(level: 1): set heading(supplement: l.at("chapter"))
   show heading.where(level: 1): it => {
     if lay.chapter-pagebreak { pagebreak(weak: true) }
-    styled-heading(it, typo.heading-sizes.at("h1"), app.accent-color, 5%, 1.5em)
+    styled-heading(it, typo.heading-sizes.at("h1"), 5%, 1.5em)
   }
 
   // Configure section headings (levels 2-4).
   show heading.where(level: 2): it => styled-heading(
     it,
     typo.heading-sizes.at("h2"),
-    app.accent-color,
     2%,
     0.75em,
   )
   show heading.where(level: 3): it => styled-heading(
     it,
     typo.heading-sizes.at("h3"),
-    app.accent-color,
     2%,
     0pt,
   )
   show heading.where(level: 4): it => styled-heading(
     it,
     typo.heading-sizes.at("h4"),
-    app.accent-color,
     2%,
     0pt,
   )
