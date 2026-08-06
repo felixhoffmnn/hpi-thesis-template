@@ -18,7 +18,7 @@ typst init @preview/cleanified-hpi-thesis
 An example configuration is located in [`example/`](./example/main.typ).
 
 ```typst
-#import "@preview/cleanified-hpi-thesis:0.1.0": *
+#import "@preview/cleanified-hpi-thesis:0.2.0": *
 
 #show: project.with(
   title: "My Very Long, Informative, Expressive, and Definitely Fancy Title",
@@ -27,11 +27,13 @@ An example configuration is located in [`example/`](./example/main.typ).
   date: "17. Juli, 2025",
   study-program: "IT-Systems Engineering",
   chair: "Data-Intensive Internet Computing",
-  professor: "Prof. Dr. Rosseforp Renttalp",
-  advisors: ("This person", "Someone Else"),
+  professors: ("Prof. Dr. Rosseforp Renttalp", "Prof. Dr. Erika Mustermann"),
+  advisors: ("Dr. Karla Musterfrau",),
   abstract: "Some abstract",
   abstract-de: "Der deutsche Abstract...",
   acknowledgements: "Thanks to ...",
+  // acronyms: [API -- Application Programming Interface],
+  // ai-declaration: [Describe any use of generative AI tools here.],
   type: "Master",
   bibliography: bibliography("references.bib"),
   // lang: "de",
@@ -43,6 +45,26 @@ An example configuration is located in [`example/`](./example/main.typ).
 
 ... your content ...
 ```
+
+`professors` and `advisors` are ordered tuples. Their entries appear in the
+given order, one name per line, on the title page. A tuple containing one person
+requires a trailing comma, for example `("Dr. Karla Musterfrau",)`.
+
+Set `acronyms` to optional content that should appear after the acknowledgements
+and before the table of contents. The template does not prescribe how that
+content is generated, so it can be supplied by a glossary package or written
+directly.
+
+Set `ai-declaration` to disclose the use of generative AI tools in the final,
+signed declaration of authorship. The disclosure is placed after the authorship
+statement and before the place, date, and signature. When the option is left
+empty, the regular declaration of authorship is rendered unchanged. The
+combined title is localized through `lang` and can be overridden with the
+`ai-declaration-title` label.
+
+Keep the declaration concise. If detailed documentation of tools, prompts, or
+affected passages is required, place it in an appendix and refer to it from the
+declaration.
 
 ## Logo Usage
 
