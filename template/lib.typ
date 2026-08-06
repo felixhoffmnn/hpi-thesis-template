@@ -10,6 +10,8 @@
   abstract: "Abstract",
   abstract-de: "Zusammenfassung",
   acknowledgements: "Acknowledgements",
+  acronyms: "List of Acronyms",
+  ai-declaration-title: "Declaration of Authorship and Use of Generative AI",
   contents: "Contents",
   bibliography: "Bibliography",
   declaration-title: "Declaration of Authorship",
@@ -40,6 +42,10 @@
   abstract: "Zusammenfassung (Englisch)",
   abstract-de: "Zusammenfassung",
   acknowledgements: "Danksagung",
+  acronyms: "Abkürzungsverzeichnis",
+  ai-declaration-title: [
+    Eigenständigkeitserklärung mit Angaben zur Nutzung von KI-Werkzeugen
+  ],
   contents: "Inhaltsverzeichnis",
   bibliography: "Literaturverzeichnis",
   declaration-title: "Eigenständigkeitserklärung",
@@ -109,9 +115,9 @@
   study-program: "",
   // Chair where the thesis is written
   chair: "",
-  // First advising professor
-  professor: "",
-  // List of Advisors (e.g., ("Karla Musterfrau", "Max Mustermann"))
+  // Ordered tuple of examining professors
+  professors: (),
+  // Ordered tuple of advisors
   advisors: (),
   // The abstract of the thesis
   abstract: "",
@@ -121,6 +127,12 @@
   // The student may want to add acknowledgements
   // If not given, the page for acknowledgements will not appear
   acknowledgements: "",
+  // Optional acronym-list content
+  // If not given, the page for the acronym list will not appear
+  acronyms: none,
+  // Optional declaration describing the use of generative AI tools
+  // If given, it is included in the final declaration of authorship
+  ai-declaration: "",
   // Optional bibliography content (e.g., bibliography("references.bib")).
   // If provided, a bibliography section will be added at the end.
   bibliography: none,
@@ -138,7 +150,13 @@
 ) = {
   // Merge group defaults with user overrides.
   let typo = default-typography + typography
-  let typo = typo + (heading-sizes: default-typography.heading-sizes + typography.at("heading-sizes", default: (:)))
+  let typo = (
+    typo
+      + (
+        heading-sizes: default-typography.heading-sizes
+          + typography.at("heading-sizes", default: (:)),
+      )
+  )
   let lay = default-layout + layout
   let app = default-appearance + appearance
 
@@ -160,11 +178,11 @@
     number-align: end,
   )
   set text(font: typo.font, size: typo.body-text-size, lang: lang)
-  set par(leading: typo.line-spacing)
+  set par(leading: typo.line-spacing, justify: typo.justify)
   show math.equation: set text(weight: 400)
 
   hpi-title-page(
-    professor: professor,
+    professors: professors,
     name: name,
     advisors: advisors,
     title: title,
@@ -259,10 +277,18 @@
     front-section(l.at("acknowledgements"), acknowledgements)
   }
 
+  if acronyms != none {
+    front-section(l.at("acronyms"), acronyms)
+  }
+
   // Table of contents.
   outline(
     title: [
-      #text(size: typo.heading-sizes.at("h1"), fill: app.accent-color, l.at("contents"))
+      #text(
+        size: typo.heading-sizes.at("h1"),
+        fill: app.accent-color,
+        l.at("contents"),
+      )
     ],
     depth: lay.toc-depth,
   )
@@ -270,7 +296,6 @@
   if lay.for-print { pagebreak() }
 
   // Main body.
-  set par(justify: typo.justify)
 
   // Creates a pagebreak to the given parity where empty pages
   // can be detected via `is-page-empty`.
@@ -345,10 +370,20 @@
 
   pagebreak()
   if lay.for-print { pagebreak() }
-  heading(level: 1, numbering: none, l.at("declaration-title"))
+  let declaration-heading = if ai-declaration == "" {
+    l.at("declaration-title")
+  } else {
+    l.at("ai-declaration-title")
+  }
+  heading(level: 1, numbering: none, declaration-heading)
 
   v(0.5cm)
   block(l.at("declaration-text"))
+
+  if ai-declaration != "" {
+    v(1cm)
+    block(ai-declaration)
+  }
 
   v(1.5cm)
   [#l.at("declaration-city"), #date]

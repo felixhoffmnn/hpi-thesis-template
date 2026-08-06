@@ -1,6 +1,6 @@
 [package]
 name = "cleanified-hpi-thesis"
-version = "0.1.0"
+version = "0.2.0"
 entrypoint = "template/lib.typ"
 authors = [
     "Robert Richter <https://github.com/judgeNotFound>",

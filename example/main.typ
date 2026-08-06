@@ -1,6 +1,6 @@
 // For local development, replace the import below with:
 // #import "../template/lib.typ": *
-#import "@preview/cleanified-hpi-thesis:0.1.0": *
+#import "@preview/cleanified-hpi-thesis:0.2.0": *
 
 #let abstract = [
   This is a very good abstract.
@@ -21,11 +21,13 @@
   date: "17. Juli, 2025",
   study-program: "IT-Systems Engineering",
   chair: "Data-Intensive Internet Computing",
-  professor: "Prof. Dr. Rosseforp Renttalp",
-  advisors: ("This person", "Someone Else"),
+  professors: ("Prof. Dr. Rosseforp Renttalp", "Prof. Dr. Erika Mustermann"),
+  advisors: ("Dr. Karla Musterfrau",),
   abstract: abstract,
   abstract-de: abstract-de,
   acknowledgements: acknowledgements,
+  // acronyms: [API -- Application Programming Interface],
+  // ai-declaration: [Describe any use of generative AI tools here.],
   type: "Master",
   bibliography: bibliography("references.bib"),
   // lang: "de",  // Switch all labels to German defaults

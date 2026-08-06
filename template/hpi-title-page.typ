@@ -1,5 +1,15 @@
+#let value-type = type
+
+#let render-people(people, field) = {
+  assert(
+    value-type(people) == array,
+    message: field + " must be an ordered tuple, for example (\"Name\",)",
+  )
+  people.map(person => [#person]).join(linebreak())
+}
+
 #let hpi-title-page(
-  professor: "",
+  professors: (),
   advisors: (),
   chair: "",
   name: "",
@@ -13,12 +23,26 @@
   institute-logo: "hpi-logo.svg",
   labels: (:),
 ) = {
-  assert(type in ("Bachelor", "Master", ""), message: "type must be 'Bachelor' or 'Master'")
+  assert(
+    type in ("Bachelor", "Master", ""),
+    message: "type must be 'Bachelor' or 'Master'",
+  )
+
+  let rendered-professors = render-people(professors, "professors")
+  let rendered-advisors = render-people(advisors, "advisors")
 
   let (thesis-kind, degree, abbreviation) = if type == "Master" {
-    (labels.at("master-thesis-kind"), labels.at("master-degree"), labels.at("master-abbreviation"))
+    (
+      labels.at("master-thesis-kind"),
+      labels.at("master-degree"),
+      labels.at("master-abbreviation"),
+    )
   } else {
-    (labels.at("bachelor-thesis-kind"), labels.at("bachelor-degree"), labels.at("bachelor-abbreviation"))
+    (
+      labels.at("bachelor-thesis-kind"),
+      labels.at("bachelor-degree"),
+      labels.at("bachelor-abbreviation"),
+    )
   }
 
   page(footer: [])[
@@ -67,11 +91,12 @@
     #v(1cm)
     #align(center, grid(
       columns: (1fr, 1.8fr),
-      rows: (18pt, 18pt),
-      grid.cell(align(left, text(weight: "bold", labels.at("examiner")))),
-      grid.cell(align(left, professor)),
-      grid.cell(align(left, text(weight: "bold", labels.at("advisor")))),
-      grid.cell(align(left, advisors.join(", "))),
+      rows: (auto, auto),
+      row-gutter: 6pt,
+      grid.cell(align(left + top, text(weight: "bold", labels.at("examiner")))),
+      grid.cell(align(left + top, rendered-professors)),
+      grid.cell(align(left + top, text(weight: "bold", labels.at("advisor")))),
+      grid.cell(align(left + top, rendered-advisors)),
     ))
   ]
 }
