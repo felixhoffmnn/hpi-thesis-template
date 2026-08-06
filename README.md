@@ -2,10 +2,7 @@
 
 This template is for HPI students writing their Bachelor's or Master's thesis.
 
-## Disclaimer
-
-- This template is not official.
-- Official university guidelines may differ from the ones used in this template.
+**Note:** This is an unofficial template; current university guidelines take precedence.
 
 ## Getting Started
 
@@ -18,18 +15,14 @@ typst init @preview/cleanified-hpi-thesis
 An example configuration is located in [`example/`](./example/main.typ).
 
 ```typst
-#import "@preview/cleanified-hpi-thesis:0.3.0": project, abstract, abstract-de, acknowledgements, acronyms, ai-declaration, appendix
+#import "@preview/cleanified-hpi-thesis:0.3.0": *
 
 #show: project.with(
-  title: "My Very Long, Informative, Expressive, and Definitely Fancy Title",
-  translation: "Eine adäquate Übersetzung meines Titels",
-  name: "Max Mustermann",
-  date: "17. Juli, 2025",
-  study-program: "IT-Systems Engineering",
-  chair: "Data-Intensive Internet Computing",
-  professors: ("Prof. Dr. Rosseforp Renttalp", "Prof. Dr. Erika Mustermann"),
-  advisors: ("Dr. Karla Musterfrau",),
-  type: "Master",
+  title: "My Thesis",
+  translation: "Meine Abschlussarbeit",
+  name: "Max Mustermann", date: "17. Juli 2026", type: "Master",
+  study-program: "IT-Systems Engineering", chair: "Data-Intensive Internet Computing",
+  professors: ("Prof. Erika Mustermann",), advisors: ("Dr. Karla Musterfrau",),
   // lang: "de",
   // typography: (font: "STIX Two Text", body-text-size: 12pt),
   // layout: (for-print: true, toc-depth: 2),
@@ -37,20 +30,19 @@ An example configuration is located in [`example/`](./example/main.typ).
   // labels: (declaration-city: "Berlin"),
 )
 
-#abstract[Some abstract]
-#abstract-de[Der deutsche Abstract...]
+#abstract[English abstract.]
+#abstract-de[Deutsche Zusammenfassung.]
 #acknowledgements[Thanks to ...]
 #acronyms[API -- Application Programming Interface]
-#ai-declaration[Describe any use of generative AI tools here.]
+#ai-declaration[Describe your use of generative AI tools.]
 
 = Introduction
-... your content ...
+Write your thesis here.
 
 #bibliography("references.bib")
 
 #appendix[
   == Additional Results
-  ... appendix content ...
 ]
 ```
 
