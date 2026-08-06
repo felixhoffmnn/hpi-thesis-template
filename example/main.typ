@@ -1,18 +1,6 @@
 // For local development, replace the import below with:
 // #import "../template/lib.typ": *
-#import "@preview/cleanified-hpi-thesis:0.2.0": *
-
-#let abstract = [
-  This is a very good abstract.
-]
-
-#let abstract-de = [
-  Die ist eine wirklich gute Zusammenfassung.
-]
-
-#let acknowledgements = [
-  Thanks to ...
-]
+#import "@preview/cleanified-hpi-thesis:0.3.0": *
 
 #show: project.with(
   title: "My Very Long, Informative, Expressive, and Definitely Fancy Title",
@@ -23,19 +11,33 @@
   chair: "Data-Intensive Internet Computing",
   professors: ("Prof. Dr. Rosseforp Renttalp", "Prof. Dr. Erika Mustermann"),
   advisors: ("Dr. Karla Musterfrau",),
-  abstract: abstract,
-  abstract-de: abstract-de,
-  acknowledgements: acknowledgements,
-  // acronyms: [API -- Application Programming Interface],
-  // ai-declaration: [Describe any use of generative AI tools here.],
   type: "Master",
-  bibliography: bibliography("references.bib"),
   // lang: "de",  // Switch all labels to German defaults
   // typography: (font: "STIX Two Text", body-text-size: 12pt),
   // layout: (for-print: true, toc-depth: 2),
   // appearance: (accent-color: rgb("#B1063A")),
   // labels: (declaration-city: "Berlin"),
 )
+
+#abstract[
+  This is a very good abstract.
+]
+
+#abstract-de[
+  Dies ist eine wirklich gute Zusammenfassung.
+]
+
+#acknowledgements[
+  Thanks to ...
+]
+
+// #acronyms[
+//   API -- Application Programming Interface
+// ]
+
+// #ai-declaration[
+//   Describe any use of generative AI tools here.
+// ]
 
 = Introduction
 #lorem(80)
@@ -53,3 +55,10 @@ As shown by Doe and Smith @example2025, this approach is effective.
 
 = Related Work
 #lorem(500)
+
+#bibliography("references.bib")
+
+#appendix[
+  == Additional Results
+  #lorem(80)
+]

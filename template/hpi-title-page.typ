@@ -30,6 +30,12 @@
 
   let rendered-professors = render-people(professors, "professors")
   let rendered-advisors = render-people(advisors, "advisors")
+  let examiner-label = labels.at(
+    if professors.len() == 1 { "examiner" } else { "examiners" },
+  )
+  let advisor-label = labels.at(
+    if advisors.len() == 1 { "advisor" } else { "advisors" },
+  )
 
   let (thesis-kind, degree, abbreviation) = if type == "Master" {
     (
@@ -59,8 +65,9 @@
 
     #align(center, block[
       #line(length: 100%, stroke: 0.75pt + accent-color)\
-      #text(2em, weight: "bold", title) \ \
-      #text(1.5em, translation) \ \
+      #text(2em, weight: "bold", title)
+      #if translation != "" [\ #text(1.5em, translation)]
+      \
       #line(length: 100%, stroke: 0.75pt + accent-color)
     ])
 
@@ -93,9 +100,9 @@
       columns: (1fr, 1.8fr),
       rows: (auto, auto),
       row-gutter: 6pt,
-      grid.cell(align(left + top, text(weight: "bold", labels.at("examiner")))),
+      grid.cell(align(left + top, text(weight: "bold", examiner-label))),
       grid.cell(align(left + top, rendered-professors)),
-      grid.cell(align(left + top, text(weight: "bold", labels.at("advisor")))),
+      grid.cell(align(left + top, text(weight: "bold", advisor-label))),
       grid.cell(align(left + top, rendered-advisors)),
     ))
   ]
