@@ -1,3 +1,5 @@
+set default-list
+
 # Generate the template thumbnail from the example document
 thumbnail:
     sed 's|#import "@preview/cleanified-hpi-thesis:0.3.0": \*|#import "../template/lib.typ": *|' example/main.typ > example/main.thumbnail.typ
